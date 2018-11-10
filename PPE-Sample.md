@@ -177,8 +177,12 @@ This is the final part of the loop where we check for specific key presses. If t
 }
 ```
 
-Here is the method used for sending the image and the JSON parameters to the PPE Service REST API.
+Here is the method used for sending the image and the JSON parameters to the PPE Service REST API. This method takes two parameters. The *frame* is the image obtained from the camera. The *continuous* boolean specifies whether the request is for the continuous mode or for a single image mode. This boolean is used to set the correct endpoint. 
 
+This RRK runs everything locally and therefore we set the *host* string parameter to "localhost". You can send request from another network location but then you would change the "localhost" for the IP address where the PPE Service is running.
+
+The POST requests sent to the PPE Service need to be in multipart/form-data format and must contain an image and a JSON specifying the options. Firstly, we encode the image and create a data stream. Secondly, we create the JSON object based on the current threshold values. After this, we send the image and the JSON to the target host and port and wait for the results.
+ 
 ```C++
 Json::Value PPE::sendRequest(const Mat& frame, const bool continuous) const
 {
