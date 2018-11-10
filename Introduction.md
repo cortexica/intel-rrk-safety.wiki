@@ -73,10 +73,5 @@ This section provides a detailed description of the software architecture, its c
 
 *Fig.5 - Software architecture diagram showing the PPE service and the demo sample. The PPE service receives an image and a JSON specifying simple options and returns a JSON with detection results containing bounding boxes, corresponding object classes and the time in milliseconds that it took to run a single inference.*
 
-## Videos
-* [PPE Ingress](https://vimeo.com/cortexica/ingressconstruction)
-* [PPE Continuous Monitoring](https://vimeo.com/cortexica/continuousmonitoringradar)
-* [Artificial Intelligence on the Edge - Safety](https://player.vimeo.com/video/297960010)
-
 ## References
 [1] U.S. Department of Labor, Bureau of Labor Statistics, Accidents Involving Head Injuries, Report 605, (Washington, D.C., Government Printing Office, July 1980) p. 1
