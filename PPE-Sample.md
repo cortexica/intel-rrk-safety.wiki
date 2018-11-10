@@ -1,5 +1,5 @@
 ### Introduction
-This sample C++ application demonstrates how to send queries to and receive results from the [PPE service](https://github.com/cortexica/intel-rrk-safety/wiki/PPE-Service) via the REST API. The application source code is located [here](https://github.com/cortexica/intel-rrk-safety/tree/master/sample) and also on your RRK under */home/upsquared/cortexica/sample/*. The binary is located under the */bin* subdirectory. 
+This sample C++ application demonstrates how to send queries to and receive results from the [PPE service](https://github.com/cortexica/intel-rrk-safety/wiki/PPE-Service) via the REST API using Poco library. The application also demonstrates how to process and visualise the results using OpenCV. 
 
 ### Dependencies
 * Poco
@@ -27,5 +27,19 @@ Here is an example of sample application front-end showing the detection results
 <img src="https://github.com/cortexica/intel-rrk-safety/blob/master/whitepaper/images/sample.png"/> 
 </figure>
 
-### Source code walk through
+### Source code
+The application source code is located [here](https://github.com/cortexica/intel-rrk-safety/tree/master/sample) and also on your RRK under */home/upsquared/cortexica/sample/*.
+
+```
+├── CMakeLists.txt
+├── cmake
+│   └── FindPoco.cmake
+├── include
+│   ├── json.h
+│   └── ppe.h
+└── src
+    ├── json.cpp
+    ├── main.cpp
+    └── ppe.cpp
+```
 
