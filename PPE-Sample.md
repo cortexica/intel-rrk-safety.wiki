@@ -45,4 +45,4 @@ The project files are structured as follows:
     └── ppe.cpp
 ```
 
-The main functions are implemented in [ppe.cpp](https://github.com/cortexica/intel-rrk-safety/blob/master/sample/src/ppe.cpp) and below is a detailed walk-through of this source file.
+The main functions are implemented in [ppe.cpp](https://github.com/cortexica/intel-rrk-safety/blob/master/sample/src/ppe.cpp) and below is a detailed walk-through.
