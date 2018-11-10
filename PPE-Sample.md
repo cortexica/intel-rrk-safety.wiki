@@ -47,7 +47,7 @@ The project files are structured as follows:
 
 The main functions are implemented in [ppe.cpp](https://github.com/cortexica/intel-rrk-safety/blob/master/sample/src/ppe.cpp) and below is a detailed walk-through.
 
-first we add all the required headers:
+Include all the required headers:
 
 ```C++
 #include <Poco/StreamCopier.h>
@@ -65,7 +65,7 @@ first we add all the required headers:
 #include "ppe.h"
 ```
 
-then we add use the required namespaces:
+Use the required namespaces:
 
 ```C++
 using namespace cv;
@@ -75,7 +75,7 @@ using namespace Poco::Net;
 using namespace Poco::Util;
 ```
 
-then we initialise the static member variables used by the OpenCV track bar call-back function *onTrackbar()* to modify model thresholds or turn them off completely if thresholds are set to zero.
+Initialise the static member variables used by the OpenCV track bar call-back function *onTrackbar()* to modify model thresholds. If a threshold is set to zero the model is disabled.
 
 ```C++
 int PPE::m_ppeThreshold       = 50;
@@ -84,4 +84,18 @@ int PPE::m_bodyPartsThreshold = 50;
 int PPE::m_faceThreshold      = 50;
 ```
 
+Constructor where we initialise OpenCV window and the track bars.
 
+```C++
+PPE::PPE() : m_windowName("Cortexica PPE sample")
+{
+    namedWindow(m_windowName, WINDOW_NORMAL);
+    resizeWindow(m_windowName, 1920, 1080);
+    setWindowProperty(m_windowName, CV_WND_PROP_FULLSCREEN, CV_WINDOW_FULLSCREEN);
+
+    createTrackbar("PPE detection threshold", m_windowName, &m_ppeThreshold, 100, onTrackbar);
+    createTrackbar("Person detection threshold", m_windowName, &m_personThreshold, 100, onTrackbar);
+    createTrackbar("Body parts detectiwon threshold", m_windowName, &m_bodyPartsThreshold, 100, onTrackbar);
+    createTrackbar("Face detection threshold", m_windowName, &m_faceThreshold, 100, onTrackbar);
+}
+```
