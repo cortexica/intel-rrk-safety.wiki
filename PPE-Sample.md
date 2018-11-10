@@ -42,6 +42,7 @@ The project files are structured as follows:
 └── src
     ├── json.cpp
     ├── main.cpp
-    └── ppe.cpp
+    └── [ppe.cpp](https://github.com/cortexica/intel-rrk-safety/blob/master/sample/src/ppe.cpp)
 ```
-All the relevant source code is located in [*ppe.cpp*](https://github.com/cortexica/intel-rrk-safety/blob/master/sample/src/ppe.cpp).
+
+All the relevant source code is located in the [ppe.cpp](https://github.com/cortexica/intel-rrk-safety/blob/master/sample/src/ppe.cpp) file.
