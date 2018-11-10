@@ -30,6 +30,8 @@ Here is an example of sample application front-end showing the detection results
 ### Source code
 The application source code is located [here](https://github.com/cortexica/intel-rrk-safety/tree/master/sample) and also on your RRK under */home/upsquared/cortexica/sample/*.
 
+The project files are structured as follows:
+
 ```
 ├── CMakeLists.txt
 ├── cmake
@@ -42,4 +44,4 @@ The application source code is located [here](https://github.com/cortexica/intel
     ├── main.cpp
     └── ppe.cpp
 ```
-
+All the relevant source code is located in [*ppe.cpp*](https://github.com/cortexica/intel-rrk-safety/blob/master/sample/src/ppe.cpp).
