@@ -262,7 +262,7 @@ Json::Value PPE::sendRequest(const Mat& frame, const bool continuous) const
 }
 ```
 
-Here is the method that is used for visualisation of the results.
+Here is the method that is used for visualisation of the results. This method extracts all the information from the results JSON and does some basic logic to determine if a person is wearing PPE or not. If a person is wearing the PPE then the bounding boxes will be green. If a person is not wearing all the required PPE then the bounding boxes will be red. In this simple example the detected face bounding box is extended vertically such that we can check for intersections with the PPE bounding boxes. The PPE check is satisfied only if a face bounding box intersects with both a helmet and a vest bounding boxes.
 
 ```C++
 void PPE::drawResults(const Json::Value& results, Mat& frame) const
