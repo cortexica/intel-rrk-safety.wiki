@@ -47,6 +47,8 @@ The project files are structured as follows:
 
 The main functions are implemented in [ppe.cpp](https://github.com/cortexica/intel-rrk-safety/blob/master/sample/src/ppe.cpp) and below is a detailed walk-through.
 
+first we add all the required headers:
+
 ```C++
 #include <Poco/StreamCopier.h>
 #include <Poco/Net/MultipartWriter.h>
@@ -62,3 +64,24 @@ The main functions are implemented in [ppe.cpp](https://github.com/cortexica/int
 #include "json.h"
 #include "ppe.h"
 ```
+
+then we add use the required namespaces:
+
+```C++
+using namespace cv;
+using namespace std;
+using namespace Poco;
+using namespace Poco::Net;
+using namespace Poco::Util;
+```
+
+then we initialise the static member variables used by the OpenCV track bar call-back function to modify model thresholds:
+
+```C++
+int PPE::m_ppeThreshold       = 50;
+int PPE::m_personThreshold    = 50;
+int PPE::m_bodyPartsThreshold = 50;
+int PPE::m_faceThreshold      = 50;
+```
+
+
