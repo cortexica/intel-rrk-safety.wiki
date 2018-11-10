@@ -75,7 +75,7 @@ using namespace Poco::Net;
 using namespace Poco::Util;
 ```
 
-then we initialise the static member variables used by the OpenCV track bar call-back function to modify model thresholds:
+then we initialise the static member variables used by the OpenCV track bar call-back function *onTrackbar()* to modify model thresholds or turn them off completely if thresholds are set to zero.
 
 ```C++
 int PPE::m_ppeThreshold       = 50;
