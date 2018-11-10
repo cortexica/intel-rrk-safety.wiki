@@ -46,3 +46,19 @@ The project files are structured as follows:
 ```
 
 The main functions are implemented in [ppe.cpp](https://github.com/cortexica/intel-rrk-safety/blob/master/sample/src/ppe.cpp) and below is a detailed walk-through.
+
+```C++
+#include <Poco/StreamCopier.h>
+#include <Poco/Net/MultipartWriter.h>
+#include <Poco/Net/HTTPServerResponse.h>
+#include <Poco/Util/ServerApplication.h>
+#include <Poco/Net/HTTPServerRequest.h>
+#include <Poco/Net/HTTPClientSession.h>
+#include <Poco/Net/MultipartReader.h>
+#include <Poco/URI.h>
+#include <iostream>
+#include <opencv2/highgui.hpp>
+
+#include "json.h"
+#include "ppe.h"
+```
