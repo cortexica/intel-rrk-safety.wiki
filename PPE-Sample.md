@@ -1,5 +1,5 @@
 ### Introduction
-This sample application was written in C++ to demonstrate how to send queries to and receive results from the PPE service via the REST API. The application source code is located [here](https://github.com/cortexica/intel-rrk-safety/tree/master/sample) and also on your RRK under */home/upsquared/cortexica/sample/*. The binary is located under the */bin* subdirectory. 
+This sample C++ application demonstrates how to send queries to and receive results from the [PPE service](https://github.com/cortexica/intel-rrk-safety/wiki/PPE-Service) via the REST API. The application source code is located [here](https://github.com/cortexica/intel-rrk-safety/tree/master/sample) and also on your RRK under */home/upsquared/cortexica/sample/*. The binary is located under the */bin* subdirectory. 
 
 ### Dependencies
 * Poco
