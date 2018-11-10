@@ -1,4 +1,12 @@
-This sample application was written in C++ to demonstrate how to send queries to and receive results from the PPE service via the REST API. The application source code is located [here](https://github.com/cortexica/intel-rrk-safety/tree/master/sample) and also under */home/upsquared/cortexica/sample/* and the compiled binary under the bin subdirectory. The application depends only on OpenCV and Poco libraries. To compile the sample run the following commands:
+# Introduction
+This sample application was written in C++ to demonstrate how to send queries to and receive results from the PPE service via the REST API. The application source code is located [here](https://github.com/cortexica/intel-rrk-safety/tree/master/sample) and also on your RRK under */home/upsquared/cortexica/sample/*. The binary is located under the */bin* subdirectory. 
+
+# Dependencies
+* Poco
+* OpenCV
+
+# Compilation
+To compile the application:
 
 ```shell
 $ cd /home/upsquared/cortexica/sample/
@@ -9,8 +17,8 @@ $ cmake ..
 $ make
 ```
 
-You can run the application using as follows:
-
+# Usage
+To run the application:
 ```shell
 $ bin/sample
 ```
