@@ -99,3 +99,80 @@ PPE::PPE() : m_windowName("Cortexica PPE sample")
     createTrackbar("Face detection threshold", m_windowName, &m_faceThreshold, 100, onTrackbar);
 }
 ```
+
+The initial part of the *run()* method that implements the main loop. The code below opens the camera with desired parameters.
+
+```C++
+int PPE::run() const
+{
+    VideoCapture capture(0);
+    capture.set(CAP_PROP_FRAME_WIDTH, 1280);
+    capture.set(CAP_PROP_FRAME_HEIGHT, 720);
+    capture.set(CV_CAP_PROP_FOURCC, CV_FOURCC('M', 'J', 'P', 'G'));
+
+    if (!capture.isOpened())
+    {
+        cerr << "Error: Could not initialise camera" << endl;
+        return EXIT_FAILURE;
+    }
+```
+
+The main loop where we obtain an image from the camera and then draw some text with basic instructions on how to control the application.
+
+```C++
+    bool continuousPPEInProgress = true;
+
+    while (true)
+    {
+        Mat frame;
+        capture.read(frame);
+        putText(frame, "esc - exit", Point(0, 10), 1, 1, Scalar(255, 0, 0));
+        putText(frame, "space - single query", Point(0, 25), 1, 1, Scalar(255, 0, 0));
+        putText(frame, "c - continuous queries", Point(0, 40), 1, 1, Scalar(255, 0, 0));
+```
+If continuous monitoring is enabled we need to check for the status value of *50100* signifying that the time limit has been reached. If the continuous monitoring is disabled then we simply draw the image with the text.
+
+```C++
+        if (continuousPPEInProgress)
+        {
+            const Json::Value results = sendRequest(frame, true);
+            const int         status  = results["status"].asInt();
+
+            // The time limit for the continuous mode has been reached
+            if (status == 50100)
+            {
+                continuousPPEInProgress = false;
+                continue;
+            }
+
+            drawResults(results, frame);
+        }
+        else
+        {
+            imshow(m_windowName, frame);
+        }
+```
+
+This is the final part of the loop where we check for specific key presses. If the *space bar* was pressed then we send a single request to the PPE Service REST API and receive the results, which are then passed to the *drawResults()* for visualisation. The visualised results will remain shown on the screen until you press any key. This is done using the *waitKey(0)* method. Pressing *'c'* key will enable continuous mode and pressing *'Esc'* will terminate the application.
+
+```C++
+        const char key = static_cast<char>(waitKey(1));
+        if (key == ' ' && !continuousPPEInProgress)
+        {
+            const Json::Value results = sendRequest(frame, false);
+            drawResults(results, frame);
+            waitKey(0);
+        }
+        else if (key == 'c')
+        {
+            continuousPPEInProgress = true;
+        }
+        else if (key == 27) // ESC
+        {
+            break;
+        }
+    }
+
+    return EXIT_SUCCESS;
+}
+```
