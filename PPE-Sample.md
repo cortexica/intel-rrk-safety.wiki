@@ -45,4 +45,4 @@ The project files are structured as follows:
     └── [ppe.cpp](https://github.com/cortexica/intel-rrk-safety/blob/master/sample/src/ppe.cpp)
 ```
 
-All the relevant source code is located in the [ppe.cpp](https://github.com/cortexica/intel-rrk-safety/blob/master/sample/src/ppe.cpp). Below is a detailed walk-through of this source file.
+All the relevant source code is located in the [ppe.cpp](https://github.com/cortexica/intel-rrk-safety/blob/master/sample/src/ppe.cpp) and below is a detailed walk-through of this source file.
