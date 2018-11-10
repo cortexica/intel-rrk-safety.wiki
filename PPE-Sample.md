@@ -1,1 +1,21 @@
-test
+This sample application was written in C++ to demonstrate how to send queries to and receive results from the PPE service via the REST API. The application source code is located under /home/upsquared/cortexica/sample/ and the compiled binary under the bin subdirectory. The application depends only on OpenCV and Poco libraries. To compile the sample run the following commands:
+
+```shell
+$ cd /home/upsquared/cortexica/sample/
+$ mkdir build
+$ cd build
+$ source /opt/intel/computer_vision_sdk/bin/setupvars.sh
+$ cmake ..
+$ make
+```
+
+You can run the application using as follows:
+
+```shell
+$ bin/sample
+```
+Here is an example of sample application front-end showing the detection results plotted as bounding boxes. The four sliders at the top are used to adjust the sensitivity of the models or to turn them off completely.
+
+<figure>
+<img src="https://github.com/cortexica/intel-rrk-safety/blob/master/whitepaper/images/sample.png"/> 
+</figure>
