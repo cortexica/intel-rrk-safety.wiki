@@ -1,31 +1,5 @@
-### HTTP
-```http
-POST /ppe HTTP/1.1
-Host: 127.0.0.1:8081
-Cache-Control: no-cache
-Postman-Token: 89097fca-0a66-0986-1703-445b1d39d8fd
-Content-Type: multipart/form-data; boundary=----WebKitFormBoundary7MA4YWxkTrZu0gW
-
-------WebKitFormBoundary7MA4YWxkTrZu0gW
-Content-Disposition: form-data; name="options"
-
-{
-  "detectPPE": true,
-  "detectFaces": true,
-  "detectPersons": true,
-  "detectBodyParts": true,
-  "ppeThreshold": 0.5,
-  "faceThreshold": 0.5,
-  "personThreshold": 0.5,
-  "bodyPartsThreshold": 0.5
-}
-------WebKitFormBoundary7MA4YWxkTrZu0gW
-Content-Disposition: form-data; name="image"; filename="example.jpg"
-Content-Type: image/jpeg
-
-
-------WebKitFormBoundary7MA4YWxkTrZu0gW--
-```
+### C++ (Poco)
+[See PPE Sample section](https://github.com/cortexica/intel-rrk-safety/wiki/PPE-Sample)
 
 ### C (LibCurl)
 ```c
@@ -45,24 +19,45 @@ curl_easy_setopt(hnd, CURLOPT_POSTFIELDS, "------WebKitFormBoundary7MA4YWxkTrZu0
 CURLcode ret = curl_easy_perform(hnd);
 ```
 
-### cURL
-```shell
-curl -X POST \
-  http://127.0.0.1:8081/ppe \
-  -H 'cache-control: no-cache' \
-  -H 'content-type: multipart/form-data; boundary=----WebKitFormBoundary7MA4YWxkTrZu0gW' \
-  -H 'postman-token: fe54aec8-8301-9c7b-4bf3-9be8f5b7e1a1' \
-  -F 'options={
-  "detectPPE": true,
-  "detectFaces": true,
-  "detectPersons": true,
-  "detectBodyParts": true,
-  "ppeThreshold": 0.5,
-  "faceThreshold": 0.5,
-  "personThreshold": 0.5,
-  "bodyPartsThreshold": 0.5
-}' \
-  -F image=@example.jpg
+
+### Python (http.client Python 3)
+```pyhon
+import http.client
+
+conn = http.client.HTTPConnection("127.0.0.1:8081")
+
+payload = "------WebKitFormBoundary7MA4YWxkTrZu0gW\r\nContent-Disposition: form-data; name=\"options\"\r\n\r\n{\n  \"detectPPE\": true,\n  \"detectFaces\": true,\n  \"detectPersons\": true,\n  \"detectBodyParts\": true,\n  \"ppeThreshold\": 0.5,\n  \"faceThreshold\": 0.5,\n  \"personThreshold\": 0.5,\n  \"bodyPartsThreshold\": 0.5\n}\r\n------WebKitFormBoundary7MA4YWxkTrZu0gW\r\nContent-Disposition: form-data; name=\"image\"; filename=\"example.jpg\"\r\nContent-Type: image/jpeg\r\n\r\n\r\n------WebKitFormBoundary7MA4YWxkTrZu0gW--"
+
+headers = {
+    'content-type': "multipart/form-data; boundary=----WebKitFormBoundary7MA4YWxkTrZu0gW",
+    'cache-control': "no-cache",
+    'postman-token': "ff97c76f-e47e-ae5b-6da2-6afea2e67afd"
+    }
+
+conn.request("POST", "/ppe", payload, headers)
+
+res = conn.getresponse()
+data = res.read()
+
+print(data.decode("utf-8"))
+```
+
+### Python (Requests)
+```pyhon
+import requests
+
+url = "http://127.0.0.1:8081/ppe"
+
+payload = "------WebKitFormBoundary7MA4YWxkTrZu0gW\r\nContent-Disposition: form-data; name=\"options\"\r\n\r\n{\n  \"detectPPE\": true,\n  \"detectFaces\": true,\n  \"detectPersons\": true,\n  \"detectBodyParts\": true,\n  \"ppeThreshold\": 0.5,\n  \"faceThreshold\": 0.5,\n  \"personThreshold\": 0.5,\n  \"bodyPartsThreshold\": 0.5\n}\r\n------WebKitFormBoundary7MA4YWxkTrZu0gW\r\nContent-Disposition: form-data; name=\"image\"; filename=\"example.jpg\"\r\nContent-Type: image/jpeg\r\n\r\n\r\n------WebKitFormBoundary7MA4YWxkTrZu0gW--"
+headers = {
+    'content-type': "multipart/form-data; boundary=----WebKitFormBoundary7MA4YWxkTrZu0gW",
+    'cache-control': "no-cache",
+    'postman-token': "1154bdc5-711d-f614-9ad4-68383e3169f0"
+    }
+
+response = requests.request("POST", url, data=payload, headers=headers)
+
+print(response.text)
 ```
 
 ### C# (RestSharp)
@@ -102,6 +97,8 @@ HttpResponse<String> response = Unirest.post("http://127.0.0.1:8081/ppe")
   .body("------WebKitFormBoundary7MA4YWxkTrZu0gW\r\nContent-Disposition: form-data; name=\"options\"\r\n\r\n{\n  \"detectPPE\": true,\n  \"detectFaces\": true,\n  \"detectPersons\": true,\n  \"detectBodyParts\": true,\n  \"ppeThreshold\": 0.5,\n  \"faceThreshold\": 0.5,\n  \"personThreshold\": 0.5,\n  \"bodyPartsThreshold\": 0.5\n}\r\n------WebKitFormBoundary7MA4YWxkTrZu0gW\r\nContent-Disposition: form-data; name=\"image\"; filename=\"example.jpg\"\r\nContent-Type: image/jpeg\r\n\r\n\r\n------WebKitFormBoundary7MA4YWxkTrZu0gW--")
   .asString();
 ```
+
+
 
 ### JavaScript (Jquery AJAX)
 ```javascript
@@ -243,6 +240,35 @@ req.write("------WebKitFormBoundary7MA4YWxkTrZu0gW\r\nContent-Disposition: form-
 req.end();
 ```
 
+### HTTP
+```http
+POST /ppe HTTP/1.1
+Host: 127.0.0.1:8081
+Cache-Control: no-cache
+Postman-Token: 89097fca-0a66-0986-1703-445b1d39d8fd
+Content-Type: multipart/form-data; boundary=----WebKitFormBoundary7MA4YWxkTrZu0gW
+
+------WebKitFormBoundary7MA4YWxkTrZu0gW
+Content-Disposition: form-data; name="options"
+
+{
+  "detectPPE": true,
+  "detectFaces": true,
+  "detectPersons": true,
+  "detectBodyParts": true,
+  "ppeThreshold": 0.5,
+  "faceThreshold": 0.5,
+  "personThreshold": 0.5,
+  "bodyPartsThreshold": 0.5
+}
+------WebKitFormBoundary7MA4YWxkTrZu0gW
+Content-Disposition: form-data; name="image"; filename="example.jpg"
+Content-Type: image/jpeg
+
+
+------WebKitFormBoundary7MA4YWxkTrZu0gW--
+```
+
 ### PHP (pecl_http)
 ```php
 <?php
@@ -320,36 +346,34 @@ if ($err) {
   echo $response;
 }
 ```
+### cURL
+```shell
+curl -X POST \
+  http://127.0.0.1:8081/ppe \
+  -H 'cache-control: no-cache' \
+  -H 'content-type: multipart/form-data; boundary=----WebKitFormBoundary7MA4YWxkTrZu0gW' \
+  -H 'postman-token: fe54aec8-8301-9c7b-4bf3-9be8f5b7e1a1' \
+  -F 'options={
+  "detectPPE": true,
+  "detectFaces": true,
+  "detectPersons": true,
+  "detectBodyParts": true,
+  "ppeThreshold": 0.5,
+  "faceThreshold": 0.5,
+  "personThreshold": 0.5,
+  "bodyPartsThreshold": 0.5
+}' \
+  -F image=@example.jpg
+```
 
-### Python (http.client Python 3)```
-
-import http.client
-
-conn = http.client.HTTPConnection("127.0.0.1:8081")
-
-payload = "------WebKitFormBoundary7MA4YWxkTrZu0gW\r\nContent-Disposition: form-data; name=\"options\"\r\n\r\n{\n  \"detectPPE\": true,\n  \"detectFaces\": true,\n  \"detectPersons\": true,\n  \"detectBodyParts\": true,\n  \"ppeThreshold\": 0.5,\n  \"faceThreshold\": 0.5,\n  \"personThreshold\": 0.5,\n  \"bodyPartsThreshold\": 0.5\n}\r\n------WebKitFormBoundary7MA4YWxkTrZu0gW\r\nContent-Disposition: form-data; name=\"image\"; filename=\"example.jpg\"\r\nContent-Type: image/jpeg\r\n\r\n\r\n------WebKitFormBoundary7MA4YWxkTrZu0gW--"
-
-headers = {
-    'content-type': "multipart/form-data; boundary=----WebKitFormBoundary7MA4YWxkTrZu0gW",
-    'cache-control': "no-cache",
-    'postman-token': "ff97c76f-e47e-ae5b-6da2-6afea2e67afd"
-    }
-
-conn.request("POST", "/ppe", payload, headers)
-
-res = conn.getresponse()
-data = res.read()
-
-print(data.decode("utf-8"))
-
-
-
-### C++ (Poco)
-[See PPE Sample section](https://github.com/cortexica/intel-rrk-safety/wiki/PPE-Sample)
-
-### Java
-
-### Python
-
-### CURL
-
+### wget
+```shell
+wget --quiet \
+  --method POST \
+  --header 'content-type: multipart/form-data; boundary=----WebKitFormBoundary7MA4YWxkTrZu0gW' \
+  --header 'cache-control: no-cache' \
+  --header 'postman-token: d8749d72-eabb-84c3-f5c7-59ca6d5b98d3' \
+  --body-data '------WebKitFormBoundary7MA4YWxkTrZu0gW\r\nContent-Disposition: form-data; name="options"\r\n\r\n{\n  "detectPPE": true,\n  "detectFaces": true,\n  "detectPersons": true,\n  "detectBodyParts": true,\n  "ppeThreshold": 0.5,\n  "faceThreshold": 0.5,\n  "personThreshold": 0.5,\n  "bodyPartsThreshold": 0.5\n}\r\n------WebKitFormBoundary7MA4YWxkTrZu0gW\r\nContent-Disposition: form-data; name="image"; filename="example.jpg"\r\nContent-Type: image/jpeg\r\n\r\n\r\n------WebKitFormBoundary7MA4YWxkTrZu0gW--' \
+  --output-document \
+  - http://127.0.0.1:8081/ppe
+```
