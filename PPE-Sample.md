@@ -26,3 +26,6 @@ Here is an example of sample application front-end showing the detection results
 <figure>
 <img src="https://github.com/cortexica/intel-rrk-safety/blob/master/whitepaper/images/sample.png"/> 
 </figure>
+
+### Source code walk through
+
