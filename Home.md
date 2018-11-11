@@ -1,5 +1,5 @@
 # Real-time PPE Monitoring on the Edge
-powered by the latest ultra-low-power high-performance Intel Myriad X VPU
+powered by the latest ultra-low-power high-performance [Intel Myriad X VPU](https://www.movidius.com/myriadx)
 
 [Martin Peniak, PhD](http://www.martinpeniak.com) — [Innovation Department](https://www.cortexica.com/research-innovation/)  
 martin@cortexica.com
