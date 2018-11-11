@@ -4,3 +4,7 @@
 * Power supply
 * EU power cord, US power cord 
 * 1-year subscription of Personal Protective Equipment Monitoring by Cortexica
+
+<figure>
+<img src="https://github.com/cortexica/intel-rrk-safety/blob/master/whitepaper/images/ppe-rrk.jpg"/> 
+</figure>
