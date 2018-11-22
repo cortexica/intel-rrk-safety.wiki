@@ -8,7 +8,7 @@ This sample C++ application demonstrates how to send queries to and receive resu
 ### Compilation
 To compile the application run the following commands:
 ```shell
-$ cd /home/upsquared/cortexica/sample/
+$ cd /home/upsquared/cortexica/samples/c++/
 $ mkdir build
 $ cd build
 $ source /opt/intel/computer_vision_sdk/bin/setupvars.sh
@@ -28,7 +28,7 @@ Here is an example of sample application front-end showing the detection results
 </figure>
 
 ### Source code
-The application source code is located [here](https://github.com/cortexica/intel-rrk-safety/tree/master/sample) and also on your RRK under */home/upsquared/cortexica/sample/*.
+The application source code is located [here](https://github.com/cortexica/intel-rrk-safety/tree/master/sample) and also on your RRK under */home/upsquared/cortexica/samples/c++/*.
 
 The project files are structured as follows:
 
