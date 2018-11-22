@@ -28,7 +28,7 @@ Here is an example of sample application front-end showing the detection results
 </figure>
 
 ### Source code
-The application source code is located [here](https://github.com/cortexica/intel-rrk-safety/tree/master/sample) and also on your RRK under */home/upsquared/cortexica/samples/c++/*.
+The application source code is located [here](https://github.com/cortexica/intel-rrk-safety/tree/master/samples/c++) and also on your RRK under */home/upsquared/cortexica/samples/c++/*.
 
 The project files are structured as follows:
 
