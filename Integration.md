@@ -19,6 +19,8 @@ curl_easy_setopt(hnd, CURLOPT_POSTFIELDS, "------WebKitFormBoundary7MA4YWxkTrZu0
 CURLcode ret = curl_easy_perform(hnd);
 ```
 
+### Python (Requests)
+[See python sample](https://github.com/cortexica/intel-rrk-safety/blob/master/samples/python/sample.py)
 
 ### Python (http.client Python 3)
 ```pyhon
@@ -40,24 +42,6 @@ res = conn.getresponse()
 data = res.read()
 
 print(data.decode("utf-8"))
-```
-
-### Python (Requests)
-```pyhon
-import requests
-
-url = "http://127.0.0.1:8081/ppe"
-
-payload = "------WebKitFormBoundary7MA4YWxkTrZu0gW\r\nContent-Disposition: form-data; name=\"options\"\r\n\r\n{\n  \"detectPPE\": true,\n  \"detectFaces\": true,\n  \"detectPersons\": true,\n  \"detectBodyParts\": true,\n  \"ppeThreshold\": 0.5,\n  \"faceThreshold\": 0.5,\n  \"personThreshold\": 0.5,\n  \"bodyPartsThreshold\": 0.5\n}\r\n------WebKitFormBoundary7MA4YWxkTrZu0gW\r\nContent-Disposition: form-data; name=\"image\"; filename=\"example.jpg\"\r\nContent-Type: image/jpeg\r\n\r\n\r\n------WebKitFormBoundary7MA4YWxkTrZu0gW--"
-headers = {
-    'content-type': "multipart/form-data; boundary=----WebKitFormBoundary7MA4YWxkTrZu0gW",
-    'cache-control': "no-cache",
-    'postman-token': "1154bdc5-711d-f614-9ad4-68383e3169f0"
-    }
-
-response = requests.request("POST", url, data=payload, headers=headers)
-
-print(response.text)
 ```
 
 ### C# (RestSharp)
@@ -97,8 +81,6 @@ HttpResponse<String> response = Unirest.post("http://127.0.0.1:8081/ppe")
   .body("------WebKitFormBoundary7MA4YWxkTrZu0gW\r\nContent-Disposition: form-data; name=\"options\"\r\n\r\n{\n  \"detectPPE\": true,\n  \"detectFaces\": true,\n  \"detectPersons\": true,\n  \"detectBodyParts\": true,\n  \"ppeThreshold\": 0.5,\n  \"faceThreshold\": 0.5,\n  \"personThreshold\": 0.5,\n  \"bodyPartsThreshold\": 0.5\n}\r\n------WebKitFormBoundary7MA4YWxkTrZu0gW\r\nContent-Disposition: form-data; name=\"image\"; filename=\"example.jpg\"\r\nContent-Type: image/jpeg\r\n\r\n\r\n------WebKitFormBoundary7MA4YWxkTrZu0gW--")
   .asString();
 ```
-
-
 
 ### JavaScript (Jquery AJAX)
 ```javascript
@@ -346,6 +328,7 @@ if ($err) {
   echo $response;
 }
 ```
+
 ### cURL
 ```shell
 curl -X POST \
