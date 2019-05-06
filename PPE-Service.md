@@ -1,9 +1,9 @@
 The PPE service is a C++ application running a HTTP server with a REST API. This service is able to run inference on multiple deep learning models in parallel on all the available CPU, GPU and VPU processors to obtain the results in the shortest time possible. The service starts automatically running after the operating system is initialised and then continues running on the port 8081. The REST API has the following endpoints that can be used to interact with the service:
 
-* **/ppe** – single image mode allowing maximum of 10 requests followed by 180 seconds timeout
-* **/continuous-ppe** – continuous mode allowing unlimited number of images within 20 seconds followed by 180 seconds timeout
+* **/ppe** – single image mode allowing maximum of 30 requests followed by 90 seconds timeout
+* **/continuous-ppe** – continuous mode allowing unlimited number of images within 60 seconds followed by 90 seconds timeout
 
-Both endpoints accept multipart/form-data POST requests containing an image and a JSON specifying the query options. For example the following JSON options example enables all the four models with thresholds set to 60% confidence. The threshold parameters are optional and if no threshold is set then the default value of 50% confidence will be applied.
+Both endpoints accept multipart/form-data POST requests containing an image and a JSON specifying the query options. For example the following JSON options example enables all the four models with thresholds set to 60% confidence. The threshold parameters are optional and if no threshold is set, then the default value of 50% confidence will be applied.
 
 ```javascript
 {
@@ -18,7 +18,7 @@ Both endpoints accept multipart/form-data POST requests containing an image and 
 }
 ```
 
-Since the PPE service provides the REST interface the integration with your own application is very easy and can be also done accross the network. The sample application described in the next section shows how to achieve this integration using C++ but you can use any programming language or method. For example, here is a curl request code:
+Since the PPE service provides the REST interface the integration with your own application is very easy and can be also done across the network. The sample application described in the next section shows how to achieve this integration using C++ but you can use any programming language or method. For example, here is a curl request code:
 
 ```shell
 curl
